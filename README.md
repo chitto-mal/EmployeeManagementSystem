@@ -1,13 +1,16 @@
 # Employee Management System
 
-Console based Employee Management System
+## Tech Stack
 
-Tech Stack
+- Java
+- JDBC
+- PostgreSQL
 
-Java
+## Database Setup
 
-JDBC
+Run the SQL files in the following order:
 
-PostgreSQL
-
-IntelliJ IDEA
+1. 01_create_database.sql
+2. 02_create_tables.sql
+3. 03_insert_sample_data.sql
+4. 04_test_queries.sql
