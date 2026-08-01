@@ -1,17 +1,33 @@
-import menu.MainMenu;
+
+
+import database.DBConnection;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("======================================");
-        System.out.println(" Employee Management System");
-        System.out.println("======================================");
+        Connection connection = DBConnection.getConnection();
 
-        MainMenu menu = new MainMenu();
+        if (connection != null) {
 
-        menu.start();
+            System.out.println("Connection Test Passed.");
+
+            try {
+                connection.close();
+                System.out.println("Connection Closed.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+
+        } else {
+
+            System.out.println("Connection Test Failed.");
+
+        }
 
     }
 
 }
+
