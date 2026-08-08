@@ -21,7 +21,7 @@ public class DBConnection {
 
             con = DriverManager.getConnection(url, username, pass);
 
-            System.out.println("Database Connected Successfully.");
+            //System.out.println("Database Connected Successfully.");
 
         } catch (SQLException e) {
 
