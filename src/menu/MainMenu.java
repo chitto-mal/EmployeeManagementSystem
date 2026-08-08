@@ -1,6 +1,8 @@
 package menu;
 
 import java.util.ArrayList;
+import database.EmployeeDatabase;
+import model.Employee;
 import database.UserDatabase;
 import database.DepartmentDatabase;
 import model.Department;
@@ -13,6 +15,8 @@ public class MainMenu {
     DepartmentDatabase departmentDatabase = new DepartmentDatabase();
 
     UserDatabase userDatabase = new UserDatabase();
+
+    EmployeeDatabase employeeDatabase = new EmployeeDatabase();
 
     public void start() {
 
@@ -101,7 +105,7 @@ public class MainMenu {
 
                 case 2:
 
-                    System.out.println("\nEmployee Module Coming Soon.");
+                    employeeMenu();
                     break;
 
                 case 3:
@@ -314,6 +318,361 @@ public class MainMenu {
         } else {
 
             System.out.println("\nDepartment ID Not Found.");
+
+        }
+
+    }
+
+    public void employeeMenu() {
+
+        while (true) {
+
+            System.out.println("\n========== EMPLOYEE MENU ==========");
+
+            System.out.println("1. Add Employee");
+            System.out.println("2. View Employees");
+            System.out.println("3. Update Employee");
+            System.out.println("4. Delete Employee");
+            System.out.println("5. Search Employee");
+            System.out.println("6. Back");
+
+            System.out.print("\nEnter Choice : ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    addEmployee();
+                    break;
+
+                case 2:
+
+                    viewEmployees();
+                    break;
+
+                case 3:
+
+                    updateEmployee();
+                    break;
+
+                case 4:
+
+                    deleteEmployee();
+                    break;
+
+                case 5:
+
+                    searchEmployee();
+                    break;
+
+                case 6:
+
+                    return;
+
+                default:
+
+                    System.out.println("\nInvalid Choice.");
+
+            }
+
+        }
+
+    }
+
+    public void addEmployee() {
+
+        System.out.println("\n========== ADD EMPLOYEE ==========");
+
+        System.out.println("\nAvailable Departments");
+
+        viewDepartments();
+
+        Employee employee = new Employee();
+
+        System.out.print("\nFirst Name : ");
+        employee.setFirstName(sc.nextLine());
+
+        System.out.print("Last Name : ");
+        employee.setLastName(sc.nextLine());
+
+        System.out.print("Email : ");
+        employee.setEmail(sc.nextLine());
+
+        System.out.print("Phone : ");
+        employee.setPhone(sc.nextLine());
+
+        System.out.print("Salary : ");
+        employee.setSalary(sc.nextDouble());
+
+        sc.nextLine();
+
+        System.out.print("Joining Date (YYYY-MM-DD) : ");
+        employee.setJoiningDate(sc.nextLine());
+
+        System.out.print("Department ID : ");
+        employee.setDepartmentId(sc.nextInt());
+
+        sc.nextLine();
+
+        boolean status = employeeDatabase.addEmployee(employee);
+
+        if (status) {
+
+            System.out.println("\n==================================");
+            System.out.println("Employee Added Successfully!");
+            System.out.println("==================================");
+
+        } else {
+
+            System.out.println("\nFailed To Add Employee.");
+
+        }
+
+    }
+
+    public void viewEmployees() {
+
+        ArrayList<Employee> employeeList = employeeDatabase.viewEmployees();
+
+        if (employeeList.isEmpty()) {
+
+            System.out.println("\nNo Employees Found.");
+            return;
+
+        }
+
+        System.out.println("\n==============================================================================================================================");
+
+        System.out.printf("%-5s %-20s %-30s %-15s %-12s %-15s %-20s%n",
+                "ID",
+                "Name",
+                "Email",
+                "Phone",
+                "Salary",
+                "Joining Date",
+                "Department");
+
+        System.out.println("==============================================================================================================================");
+
+        for (Employee employee : employeeList) {
+
+            System.out.printf("%-5d %-20s %-30s %-15s %-12.2f %-15s %-20s%n",
+
+                    employee.getEmployeeId(),
+
+                    employee.getFirstName() + " " + employee.getLastName(),
+
+                    employee.getEmail(),
+
+                    employee.getPhone(),
+
+                    employee.getSalary(),
+
+                    employee.getJoiningDate(),
+
+                    employee.getDepartmentName()
+
+            );
+
+        }
+
+        System.out.println("==============================================================================================================================");
+
+    }
+
+    public void updateEmployee() {
+
+        System.out.println("\n========== UPDATE EMPLOYEE ==========");
+
+        viewEmployees();
+
+        Employee employee = new Employee();
+
+        System.out.print("\nEnter Employee ID : ");
+        employee.setEmployeeId(sc.nextInt());
+        sc.nextLine();
+
+        System.out.print("First Name : ");
+        employee.setFirstName(sc.nextLine());
+
+        System.out.print("Last Name : ");
+        employee.setLastName(sc.nextLine());
+
+        System.out.print("Email : ");
+        employee.setEmail(sc.nextLine());
+
+        System.out.print("Phone : ");
+        employee.setPhone(sc.nextLine());
+
+        System.out.print("Salary : ");
+        employee.setSalary(sc.nextDouble());
+        sc.nextLine();
+
+        System.out.print("Joining Date (YYYY-MM-DD) : ");
+        employee.setJoiningDate(sc.nextLine());
+
+        System.out.println("\nAvailable Departments");
+
+        viewDepartments();
+
+        System.out.print("\nDepartment ID : ");
+        employee.setDepartmentId(sc.nextInt());
+        sc.nextLine();
+
+        boolean status = employeeDatabase.updateEmployee(employee);
+
+        if (status) {
+
+            System.out.println("\n==================================");
+            System.out.println("Employee Updated Successfully!");
+            System.out.println("==================================");
+
+        } else {
+
+            System.out.println("\nEmployee ID Not Found.");
+
+        }
+
+    }
+
+    public void deleteEmployee() {
+
+        System.out.println("\n========== DELETE EMPLOYEE ==========");
+
+        viewEmployees();
+
+        System.out.print("\nEnter Employee ID : ");
+        int employeeId = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Are you sure you want to delete this employee? (Y/N): ");
+        String choice = sc.nextLine();
+
+        if (!choice.equalsIgnoreCase("Y")) {
+
+            System.out.println("\nDelete Cancelled.");
+            return;
+
+        }
+
+        boolean status = employeeDatabase.deleteEmployee(employeeId);
+
+        if (status) {
+
+            System.out.println("\n==================================");
+            System.out.println("Employee Deleted Successfully!");
+            System.out.println("==================================");
+
+        } else {
+
+            System.out.println("\nEmployee ID Not Found.");
+
+        }
+
+    }
+    public void searchEmployee() {
+
+        while (true) {
+
+            System.out.println("\n========== SEARCH EMPLOYEE ==========");
+
+            System.out.println("1. Search By ID");
+            System.out.println("2. Search By First Name OR Last Name");
+            System.out.println("3. Back");
+
+            System.out.print("\nEnter Choice : ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    System.out.print("\nEnter Employee ID : ");
+
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    Employee employee = employeeDatabase.searchEmployeeById(id);
+
+                    if (employee == null) {
+
+                        System.out.println("\nEmployee Not Found.");
+
+                    } else {
+
+                        System.out.println("\nEmployee Details");
+
+                        System.out.println("----------------------------------------------");
+
+                        System.out.println("ID : " + employee.getEmployeeId());
+
+                        System.out.println("Name : " + employee.getFirstName()
+                                + " "
+                                + employee.getLastName());
+
+                        System.out.println("Email : " + employee.getEmail());
+
+                        System.out.println("Phone : " + employee.getPhone());
+
+                        System.out.println("Salary : " + employee.getSalary());
+
+                        System.out.println("Joining Date : " + employee.getJoiningDate());
+
+                        System.out.println("Department : " + employee.getDepartmentName());
+
+                    }
+
+                    break;
+
+                case 2:
+
+                    System.out.print("\nEnter First Name OR Last Name: ");
+
+                    String name = sc.nextLine();
+
+                    ArrayList<Employee> employeeList =
+                            employeeDatabase.searchEmployeeByName(name);
+
+                    if (employeeList.isEmpty()) {
+
+                        System.out.println("\nNo Employees Found.");
+
+                    } else {
+
+                        for (Employee emp : employeeList) {
+
+                            System.out.println("--------------------------------");
+
+                            System.out.println("ID : " + emp.getEmployeeId());
+
+                            System.out.println("Name : "
+                                    + emp.getFirstName()
+                                    + " "
+                                    + emp.getLastName());
+
+                            System.out.println("Department : "
+                                    + emp.getDepartmentName());
+
+                        }
+
+                    }
+
+                    break;
+
+                case 3:
+
+                    return;
+
+                default:
+
+                    System.out.println("\nInvalid Choice.");
+
+            }
 
         }
 
